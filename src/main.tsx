@@ -40,26 +40,20 @@ function AboutWindow() {
             <div>
               <dt>ROLE</dt>
               <dd className="retro-list-lines">
-                <span>AI co-founder</span>
-                <span>Google 认证 AI 教育家</span>
-                <span>Anthropic 官方认证 AI 应用专家</span>
+                <span>AI Developer</span>
+                <span>澳大利亚潮汕青年会理事</span>
               </dd>
             </div>
             <div>
               <dt>FOCUS</dt>
               <dd className="retro-list-lines">
-                <span>AI Agent 部署</span>
-                <span>知识库搭建</span>
-                <span>AI 工作流搭建</span>
-                <span>GEO 优化</span>
+                <span>AIGC</span>
+                <span>Local LLM</span>
+                <span>AI工作流搭建</span>
+                <span>前端设计</span>
               </dd>
             </div>
           </dl>
-        </div>
-
-        <div className="retro-status-panel">
-          <span>STATUS:</span>
-          <strong>UPGRADING...</strong>
         </div>
       </div>
 
@@ -68,13 +62,12 @@ function AboutWindow() {
   )
 }
 
+const socialAccount = '@Claude最严厉的父亲'
 const socialLinks = [
-  { platform: 'X', account: 'Gary', href: 'https://x.com/GaryLau0101' },
-  { platform: '抖音', account: 'Claude最严厉的Father', href: 'https://v.douyin.com/RJE8xC9wAvI/' },
+  { platform: '𝕏', href: 'https://x.com/garylau_ai' },
   {
-    platform: '小红书',
-    account: 'Claude最严厉的Father',
-    href: 'https://www.xiaohongshu.com/user/profile/60c395d00000000001007109',
+    platform: 'bilibili',
+    href: 'https://space.bilibili.com/34706743?spm_id_from=333.1007.0.0',
   },
 ]
 
@@ -95,10 +88,8 @@ function SocialWindow() {
       <div className="social-window-body">
         {socialLinks.map((link) => (
           <a key={link.platform} className="social-link" href={link.href} target="_blank" rel="noreferrer">
-            <span className="social-link-copy">
-              <strong>{link.platform}：</strong>
-              <span className="social-account">{link.account}</span>
-            </span>
+            <strong>{link.platform}</strong>
+            <span className="social-account">{socialAccount}</span>
             <span aria-hidden="true">↗</span>
           </a>
         ))}
@@ -110,9 +101,8 @@ function SocialWindow() {
 }
 
 const currentProjects = [
-  'WayneInsightSpring — Study Abroad Q&A Agent',
-  'MedFlow — Knowledge Base Development',
-  'MedFlow — GEO Optimization',
+  'AIGC — Character Replacement Workflow',
+  'Gundam UC0093 — Game Development',
 ]
 
 function CurrentProjectsWindow() {
@@ -129,7 +119,7 @@ function CurrentProjectsWindow() {
         </div>
       </div>
 
-      <div className="current-window-body">
+      <div className="current-window-body" lang="en">
         <p className="current-command">C:\GARY\PROJECTS&gt; list --active</p>
         <ul className="current-project-list">
           {currentProjects.map((project) => (
@@ -756,7 +746,7 @@ function PortraitStage({ view, isSwitching, onNavigate }: PortraitStageProps) {
     }
 
   return (
-    <main className="hero-stage">
+    <main className={`hero-stage hero-stage--${view}`}>
       <header className="site-header">
         <div className="site-header-inner">
           <a
